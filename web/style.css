@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  color: #202b27;
+  background: #f1f4ef;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(1120px, 92vw); margin: 0 auto; padding: 4rem 0; }
+header { margin-bottom: 2.5rem; }
+.wordmark { text-align: left; color: #2d6953; font-size: 1.3rem; margin: 0; }
+h1 { font-size: clamp(2.7rem, 7vw, 4.8rem); letter-spacing: -.06em; margin: .2rem 0; }
+header > p:last-child, small, #flags { color: #4d5c55; }
+.card { background: white; border: 1px solid #d5dfd6; border-radius: 16px; padding: 1.25rem; min-width: 0; }
+form, .toolbar, .navigation { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+form, .toolbar { justify-content: space-between; }
+label, h2 { display: block; font-weight: 650; font-size: 1rem; margin: 0 0 .7rem; }
+input { display: block; max-width: 100%; margin-bottom: .5rem; }
+.review-note { display: block; margin-top: .5rem; }
+.training-toolbar, .training-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.training-toolbar { margin-bottom: 1rem; }
+.training-toolbar label, .training-row label { margin: 0; }
+#training-dialog { width: min(38rem, 94vw); max-height: 85vh; border: 1px solid #d5dfd6; border-radius: 12px; padding: 1.25rem; }
+#training-dialog::backdrop { background: #202b2780; }
+#training-dialog label { margin-top: .75rem; }
+#training-dialog textarea, #training-image-note { width: 100%; }
+#training-dialog small { display: block; margin-top: .75rem; }
+#training-image-form { display: block; }
+#training-paste { border: 1px dashed #688774; border-radius: 8px; padding: .7rem; margin-top: .5rem; }
+#training-paste:focus-visible { outline: 2px solid #22543f; outline-offset: 2px; }
+.training-image-row { display: flex; gap: .5rem; align-items: center; margin-top: .75rem; }
+.training-image-row img { width: 4rem; height: 4rem; object-fit: contain; }
+.training-image-row input { flex: 1; min-width: 0; }
+details { margin-top: .8rem; }
+#raw-ocr { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+button { background: #22543f; color: white; border: 1px solid transparent; border-radius: 8px; padding: .65rem 1rem; font: inherit; cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+.icon-button { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; flex: none; font-size: 1.45rem; line-height: 1; }
+.icon-button-secondary { background: #f6f9f5; color: #22543f; border-color: #b8c9bd; }
+.icon-button:focus-visible { outline: 2px solid #22543f; outline-offset: 3px; }
+.button-icon { margin-inline-end: .3rem; }
+#status { min-height: 1.5em; }
+#status.error { color: #9d251b; }
+.review { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.review-paragraph { min-width: 0; margin: 0 0 1rem; padding: .75rem; border: 1px solid #d5dfd6; border-radius: 8px; }
+.review-paragraph legend { padding: 0 .35rem; font-weight: 650; }
+.review-line { display: grid; gap: .25rem; margin-bottom: .65rem; }
+.review-line textarea { width: 100%; resize: vertical; border: 1px solid #a9baaf; border-radius: 8px; padding: .5rem; font: 1.05rem/1.7 Tahoma, sans-serif; }
+.line-rating.low-confidence { color: #805210; }
+.review-paragraph.accepted { background: #eef6ef; }
+.review-paragraph.accepted button { background: #e4efe7; border-color: #a9baaf; color: #22543f; }
+.review-paragraph:not(.accepted) .icon-button { background: white; border-color: #a9baaf; color: #22543f; }
+@media (min-width: 681px) {
+  .review > .card:last-child { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow: auto; }
+}
+.preview { position: relative; }
+.preview img { width: 100%; display: block; }
+#marks { position: absolute; inset: 0; pointer-events: none; }
+.mark { position: absolute; background: #ffc44c55; outline: 1px solid #986100; }
+.mark.excluded { background: #7852a633; outline: 2px solid #67458b; }
+@media (max-width: 680px) {
+  main { padding: 2rem 0; }
+  .review { grid-template-columns: 1fr; }
+}

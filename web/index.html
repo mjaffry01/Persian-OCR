@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Persian OCR</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/training.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="wordmark" lang="fa" dir="rtl">متن فارسی</p>
+      <h1>Persian OCR</h1>
+      <p>Turn printed Persian scans into editable text.</p>
+    </header>
+    <div class="training-toolbar">
+      <label for="training-project">Project</label>
+      <select id="training-project"></select>
+      <button id="open-training" class="icon-button" type="button" aria-label="Training settings" title="Training settings"><span aria-hidden="true">⚙︎</span></button>
+    </div>
+    <dialog id="training-dialog" aria-labelledby="training-title">
+      <h2 id="training-title">Training settings</h2>
+      <form id="new-training-project" class="training-row">
+        <label for="training-project-name">New project</label>
+        <input id="training-project-name" maxlength="60" required>
+        <button class="icon-button" aria-label="Create project" title="Create project"><span aria-hidden="true">＋</span></button>
+      </form>
+      <label for="training-scope">Remember rules for</label>
+      <select id="training-scope">
+        <option value="global">All projects</option>
+        <option value="project">This project</option>
+      </select>
+      <label for="training-rules">OCR instructions</label>
+      <textarea id="training-rules" rows="4" maxlength="2500" dir="auto" placeholder="For example, omit decorative headings in the sample font and keep printed footnotes."></textarea>
+      <form id="training-image-form">
+        <label for="training-image">Reference image (up to five per scope)</label>
+        <input id="training-image" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="training-image-source">
+        <div id="training-paste" tabindex="0" role="group" aria-label="Paste a reference image">Click here and press Ctrl+V to paste an image.</div>
+        <small id="training-image-source" role="status"></small>
+        <label for="training-image-note">What should Claude learn from this image?</label>
+        <input id="training-image-note" maxlength="250" dir="auto" required placeholder="For example, omit this type of logo.">
+        <button id="add-training-image" class="icon-button" aria-label="Add image" title="Add image"><span aria-hidden="true">＋</span></button>
+      </form>
+      <div id="training-images"></div>
+      <p id="training-status" role="status"></p>
+      <div class="training-row">
+        <button id="save-training" class="icon-button" type="button" aria-label="Save settings" title="Save settings"><span aria-hidden="true">✓</span></button>
+        <button id="close-training" class="icon-button icon-button-secondary" type="button" aria-label="Close training settings" title="Close training settings"><span aria-hidden="true">×</span></button>
+      </div>
+      <small>Saved in this browser. Active rules and reference images are sent to Anthropic when you process a scan.</small>
+    </dialog>
+    <form id="upload" class="card">
+      <div>
+        <label for="scan">Scan file</label>
+        <input id="scan" name="scan" type="file" accept=".pdf,.png,.jpg,.jpeg" aria-describedby="limits" required>
+        <small id="limits">PDF, PNG, or JPEG · up to 25 MB · PDFs up to 100 pages</small>
+        <small class="review-note">Claude Haiku 5.5 checks the page layout before OCR and reviews the text afterward. Page images and OCR text are sent to Anthropic.</small>
+        <small class="review-note" id="feedback-status">Approved corrections are saved in this browser. Relevant examples are sent to Anthropic on future reviews.</small>
+      </div>
+      <button id="start"><span class="button-icon" aria-hidden="true">▣</span> Extract and review</button>
+    </form>
+    <p id="status" role="status"></p>
+    <section id="results" hidden aria-label="Review OCR results">
+      <div class="toolbar">
+        <div class="navigation">
+          <button id="previous" class="icon-button icon-button-secondary" type="button" aria-label="Previous page" title="Previous page"><span aria-hidden="true">‹</span></button>
+          <span id="page"></span>
+          <button id="next" class="icon-button icon-button-secondary" type="button" aria-label="Next page" title="Next page"><span aria-hidden="true">›</span></button>
+        </div>
+        <span id="review-progress" role="status"></span>
+        <button id="download" class="icon-button" type="button" aria-label="Download final text" title="Download final text" disabled><span aria-hidden="true">⤓</span></button>
+      </div>
+      <div class="review">
+        <div class="card editor">
+          <h2>Review paragraphs</h2>
+          <p id="page-review-status"></p>
+          <div id="review-paragraphs"></div>
+          <details>
+            <summary>Raw OCR transcription</summary>
+            <pre id="raw-ocr" dir="rtl" lang="fa"></pre>
+          </details>
+        </div>
+        <div class="card">
+          <h2>Scan preview</h2>
+          <p id="flags"></p>
+          <p id="layout-status" hidden></p>
+          <div class="preview">
+            <img id="preview-image" alt="Page scan">
+            <div id="marks" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

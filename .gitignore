@@ -1,0 +1,10 @@
+.env
+.env.*
+*.exe
+*.log
+__pycache__/
+.venv/
+/go/bin/
+/python/tesseract/
+/python/tessdata/
+/python/training/samples/
